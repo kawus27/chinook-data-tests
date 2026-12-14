@@ -2,8 +2,8 @@ import pytest
 
 @pytest.mark.parametrize("child_table, parent_table, key_column", [
     pytest.param("Invoice", "Customer", "CustomerId", id = "invoice_has_customer"),
-    pytest.param("InvoiceLine", "Track", "TrackId", id = "InvoiceLine_has_Track"),
-    pytest.param("Track", "Album", "AlbumId", id = "Track_has_album")
+    pytest.param("InvoiceLine", "Track", "TrackId", id = "invoiceiine_has_track"),
+    pytest.param("Track", "Album", "AlbumId", id = "track_has_album")
 ])
 def test_no_orphans(db, child_table, parent_table, key_column):
     cursor = db.execute(f"""
