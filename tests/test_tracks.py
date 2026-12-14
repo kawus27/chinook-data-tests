@@ -1,5 +1,3 @@
-import pytest
-
 def test_tracks_exist(db):
     cursor = db.execute("SELECT COUNT(*) FROM Track")
     count = cursor.fetchone()[0]
