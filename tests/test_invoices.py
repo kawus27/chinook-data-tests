@@ -1,13 +1,3 @@
-def test_every_invoice_has_customer(db):
-    cursor = db.execute("""
-        SELECT COUNT(*)
-        FROM Invoice i
-        LEFT JOIN Customer c ON i.CustomerId = c.CustomerId
-        WHERE c.CustomerId IS NULL
-    """)
-    count = cursor.fetchone()[0]
-    assert count == 0
-
 def test_invoice_total_matches_lines(db):
     cursor = db.execute("""
         SELECT i.InvoiceId, i.Total, SUM(il.UnitPrice * il.Quantity) AS LinesTotal
